@@ -30,6 +30,11 @@ import type {
   Document,
   DocumentInput,
   HealthStatus,
+  ItineraryDay,
+  ItineraryDayInput,
+  ItineraryEvent,
+  ItineraryEventInput,
+  ItineraryEventUpdate,
   PackingItem,
   PackingItemInput,
   PackingItemUpdate,
@@ -1976,6 +1981,607 @@ export function useGetTripDashboard<TData = Awaited<ReturnType<typeof getTripDas
 
 
 
+
+export const getListItineraryDaysUrl = (tripId: number,) => {
+
+
+
+
+  return `/api/trips/${tripId}/itinerary-days`
+}
+
+/**
+ * @summary List itinerary days for a trip
+ */
+export const listItineraryDays = async (tripId: number, options?: RequestInit): Promise<ItineraryDay[]> => {
+
+  return customFetch<ItineraryDay[]>(getListItineraryDaysUrl(tripId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListItineraryDaysQueryKey = (tripId: number,) => {
+    return [
+    `/api/trips/${tripId}/itinerary-days`
+    ] as const;
+    }
+
+
+export const getListItineraryDaysQueryOptions = <TData = Awaited<ReturnType<typeof listItineraryDays>>, TError = ErrorType<unknown>>(tripId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listItineraryDays>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListItineraryDaysQueryKey(tripId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listItineraryDays>>> = ({ signal }) => listItineraryDays(tripId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(tripId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listItineraryDays>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListItineraryDaysQueryResult = NonNullable<Awaited<ReturnType<typeof listItineraryDays>>>
+export type ListItineraryDaysQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List itinerary days for a trip
+ */
+
+export function useListItineraryDays<TData = Awaited<ReturnType<typeof listItineraryDays>>, TError = ErrorType<unknown>>(
+ tripId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listItineraryDays>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListItineraryDaysQueryOptions(tripId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateItineraryDayUrl = (tripId: number,) => {
+
+
+
+
+  return `/api/trips/${tripId}/itinerary-days`
+}
+
+/**
+ * @summary Create an itinerary day
+ */
+export const createItineraryDay = async (tripId: number,
+    itineraryDayInput: ItineraryDayInput, options?: RequestInit): Promise<ItineraryDay> => {
+
+  return customFetch<ItineraryDay>(getCreateItineraryDayUrl(tripId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      itineraryDayInput,)
+  }
+);}
+
+
+
+
+export const getCreateItineraryDayMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createItineraryDay>>, TError,{tripId: number;data: BodyType<ItineraryDayInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createItineraryDay>>, TError,{tripId: number;data: BodyType<ItineraryDayInput>}, TContext> => {
+
+const mutationKey = ['createItineraryDay'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createItineraryDay>>, {tripId: number;data: BodyType<ItineraryDayInput>}> = (props) => {
+          const {tripId,data} = props ?? {};
+
+          return  createItineraryDay(tripId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateItineraryDayMutationResult = NonNullable<Awaited<ReturnType<typeof createItineraryDay>>>
+    export type CreateItineraryDayMutationBody = BodyType<ItineraryDayInput>
+    export type CreateItineraryDayMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Create an itinerary day
+ */
+export const useCreateItineraryDay = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createItineraryDay>>, TError,{tripId: number;data: BodyType<ItineraryDayInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createItineraryDay>>,
+        TError,
+        {tripId: number;data: BodyType<ItineraryDayInput>},
+        TContext
+      > => {
+      return useMutation(getCreateItineraryDayMutationOptions(options));
+    }
+
+export const getUpdateItineraryDayUrl = (tripId: number,
+    dayId: number,) => {
+
+
+
+
+  return `/api/trips/${tripId}/itinerary-days/${dayId}`
+}
+
+/**
+ * @summary Update an itinerary day
+ */
+export const updateItineraryDay = async (tripId: number,
+    dayId: number,
+    itineraryDayInput: ItineraryDayInput, options?: RequestInit): Promise<ItineraryDay> => {
+
+  return customFetch<ItineraryDay>(getUpdateItineraryDayUrl(tripId,dayId),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      itineraryDayInput,)
+  }
+);}
+
+
+
+
+export const getUpdateItineraryDayMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateItineraryDay>>, TError,{tripId: number;dayId: number;data: BodyType<ItineraryDayInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateItineraryDay>>, TError,{tripId: number;dayId: number;data: BodyType<ItineraryDayInput>}, TContext> => {
+
+const mutationKey = ['updateItineraryDay'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateItineraryDay>>, {tripId: number;dayId: number;data: BodyType<ItineraryDayInput>}> = (props) => {
+          const {tripId,dayId,data} = props ?? {};
+
+          return  updateItineraryDay(tripId,dayId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateItineraryDayMutationResult = NonNullable<Awaited<ReturnType<typeof updateItineraryDay>>>
+    export type UpdateItineraryDayMutationBody = BodyType<ItineraryDayInput>
+    export type UpdateItineraryDayMutationError = ErrorType<void>
+
+    /**
+ * @summary Update an itinerary day
+ */
+export const useUpdateItineraryDay = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateItineraryDay>>, TError,{tripId: number;dayId: number;data: BodyType<ItineraryDayInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateItineraryDay>>,
+        TError,
+        {tripId: number;dayId: number;data: BodyType<ItineraryDayInput>},
+        TContext
+      > => {
+      return useMutation(getUpdateItineraryDayMutationOptions(options));
+    }
+
+export const getDeleteItineraryDayUrl = (tripId: number,
+    dayId: number,) => {
+
+
+
+
+  return `/api/trips/${tripId}/itinerary-days/${dayId}`
+}
+
+/**
+ * @summary Delete an itinerary day
+ */
+export const deleteItineraryDay = async (tripId: number,
+    dayId: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteItineraryDayUrl(tripId,dayId),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteItineraryDayMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteItineraryDay>>, TError,{tripId: number;dayId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteItineraryDay>>, TError,{tripId: number;dayId: number}, TContext> => {
+
+const mutationKey = ['deleteItineraryDay'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteItineraryDay>>, {tripId: number;dayId: number}> = (props) => {
+          const {tripId,dayId} = props ?? {};
+
+          return  deleteItineraryDay(tripId,dayId,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteItineraryDayMutationResult = NonNullable<Awaited<ReturnType<typeof deleteItineraryDay>>>
+
+    export type DeleteItineraryDayMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Delete an itinerary day
+ */
+export const useDeleteItineraryDay = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteItineraryDay>>, TError,{tripId: number;dayId: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteItineraryDay>>,
+        TError,
+        {tripId: number;dayId: number},
+        TContext
+      > => {
+      return useMutation(getDeleteItineraryDayMutationOptions(options));
+    }
+
+export const getListItineraryEventsUrl = (tripId: number,
+    dayId: number,) => {
+
+
+
+
+  return `/api/trips/${tripId}/itinerary-days/${dayId}/events`
+}
+
+/**
+ * @summary List events for an itinerary day
+ */
+export const listItineraryEvents = async (tripId: number,
+    dayId: number, options?: RequestInit): Promise<ItineraryEvent[]> => {
+
+  return customFetch<ItineraryEvent[]>(getListItineraryEventsUrl(tripId,dayId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getListItineraryEventsQueryKey = (tripId: number,
+    dayId: number,) => {
+    return [
+    `/api/trips/${tripId}/itinerary-days/${dayId}/events`
+    ] as const;
+    }
+
+
+export const getListItineraryEventsQueryOptions = <TData = Awaited<ReturnType<typeof listItineraryEvents>>, TError = ErrorType<unknown>>(tripId: number,
+    dayId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listItineraryEvents>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getListItineraryEventsQueryKey(tripId,dayId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof listItineraryEvents>>> = ({ signal }) => listItineraryEvents(tripId,dayId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: !!(tripId && dayId), ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof listItineraryEvents>>, TError, TData> & { queryKey: QueryKey }
+}
+
+export type ListItineraryEventsQueryResult = NonNullable<Awaited<ReturnType<typeof listItineraryEvents>>>
+export type ListItineraryEventsQueryError = ErrorType<unknown>
+
+
+/**
+ * @summary List events for an itinerary day
+ */
+
+export function useListItineraryEvents<TData = Awaited<ReturnType<typeof listItineraryEvents>>, TError = ErrorType<unknown>>(
+ tripId: number,
+    dayId: number, options?: { query?:UseQueryOptions<Awaited<ReturnType<typeof listItineraryEvents>>, TError, TData>, request?: SecondParameter<typeof customFetch>}
+
+ ):  UseQueryResult<TData, TError> & { queryKey: QueryKey } {
+
+  const queryOptions = getListItineraryEventsQueryOptions(tripId,dayId,options)
+
+  const query = useQuery(queryOptions) as  UseQueryResult<TData, TError> & { queryKey: QueryKey };
+
+  return { ...query, queryKey: queryOptions.queryKey };
+}
+
+
+
+
+
+
+
+export const getCreateItineraryEventUrl = (tripId: number,
+    dayId: number,) => {
+
+
+
+
+  return `/api/trips/${tripId}/itinerary-days/${dayId}/events`
+}
+
+/**
+ * @summary Create an itinerary event
+ */
+export const createItineraryEvent = async (tripId: number,
+    dayId: number,
+    itineraryEventInput: ItineraryEventInput, options?: RequestInit): Promise<ItineraryEvent> => {
+
+  return customFetch<ItineraryEvent>(getCreateItineraryEventUrl(tripId,dayId),
+  {
+    ...options,
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      itineraryEventInput,)
+  }
+);}
+
+
+
+
+export const getCreateItineraryEventMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createItineraryEvent>>, TError,{tripId: number;dayId: number;data: BodyType<ItineraryEventInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof createItineraryEvent>>, TError,{tripId: number;dayId: number;data: BodyType<ItineraryEventInput>}, TContext> => {
+
+const mutationKey = ['createItineraryEvent'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof createItineraryEvent>>, {tripId: number;dayId: number;data: BodyType<ItineraryEventInput>}> = (props) => {
+          const {tripId,dayId,data} = props ?? {};
+
+          return  createItineraryEvent(tripId,dayId,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type CreateItineraryEventMutationResult = NonNullable<Awaited<ReturnType<typeof createItineraryEvent>>>
+    export type CreateItineraryEventMutationBody = BodyType<ItineraryEventInput>
+    export type CreateItineraryEventMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Create an itinerary event
+ */
+export const useCreateItineraryEvent = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createItineraryEvent>>, TError,{tripId: number;dayId: number;data: BodyType<ItineraryEventInput>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof createItineraryEvent>>,
+        TError,
+        {tripId: number;dayId: number;data: BodyType<ItineraryEventInput>},
+        TContext
+      > => {
+      return useMutation(getCreateItineraryEventMutationOptions(options));
+    }
+
+export const getUpdateItineraryEventUrl = (tripId: number,
+    dayId: number,
+    id: number,) => {
+
+
+
+
+  return `/api/trips/${tripId}/itinerary-days/${dayId}/events/${id}`
+}
+
+/**
+ * @summary Update an itinerary event
+ */
+export const updateItineraryEvent = async (tripId: number,
+    dayId: number,
+    id: number,
+    itineraryEventUpdate: ItineraryEventUpdate, options?: RequestInit): Promise<ItineraryEvent> => {
+
+  return customFetch<ItineraryEvent>(getUpdateItineraryEventUrl(tripId,dayId,id),
+  {
+    ...options,
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json', ...options?.headers },
+    body: JSON.stringify(
+      itineraryEventUpdate,)
+  }
+);}
+
+
+
+
+export const getUpdateItineraryEventMutationOptions = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateItineraryEvent>>, TError,{tripId: number;dayId: number;id: number;data: BodyType<ItineraryEventUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof updateItineraryEvent>>, TError,{tripId: number;dayId: number;id: number;data: BodyType<ItineraryEventUpdate>}, TContext> => {
+
+const mutationKey = ['updateItineraryEvent'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof updateItineraryEvent>>, {tripId: number;dayId: number;id: number;data: BodyType<ItineraryEventUpdate>}> = (props) => {
+          const {tripId,dayId,id,data} = props ?? {};
+
+          return  updateItineraryEvent(tripId,dayId,id,data,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type UpdateItineraryEventMutationResult = NonNullable<Awaited<ReturnType<typeof updateItineraryEvent>>>
+    export type UpdateItineraryEventMutationBody = BodyType<ItineraryEventUpdate>
+    export type UpdateItineraryEventMutationError = ErrorType<void>
+
+    /**
+ * @summary Update an itinerary event
+ */
+export const useUpdateItineraryEvent = <TError = ErrorType<void>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof updateItineraryEvent>>, TError,{tripId: number;dayId: number;id: number;data: BodyType<ItineraryEventUpdate>}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof updateItineraryEvent>>,
+        TError,
+        {tripId: number;dayId: number;id: number;data: BodyType<ItineraryEventUpdate>},
+        TContext
+      > => {
+      return useMutation(getUpdateItineraryEventMutationOptions(options));
+    }
+
+export const getDeleteItineraryEventUrl = (tripId: number,
+    dayId: number,
+    id: number,) => {
+
+
+
+
+  return `/api/trips/${tripId}/itinerary-days/${dayId}/events/${id}`
+}
+
+/**
+ * @summary Delete an itinerary event
+ */
+export const deleteItineraryEvent = async (tripId: number,
+    dayId: number,
+    id: number, options?: RequestInit): Promise<void> => {
+
+  return customFetch<void>(getDeleteItineraryEventUrl(tripId,dayId,id),
+  {
+    ...options,
+    method: 'DELETE'
+
+
+  }
+);}
+
+
+
+
+export const getDeleteItineraryEventMutationOptions = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteItineraryEvent>>, TError,{tripId: number;dayId: number;id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+): UseMutationOptions<Awaited<ReturnType<typeof deleteItineraryEvent>>, TError,{tripId: number;dayId: number;id: number}, TContext> => {
+
+const mutationKey = ['deleteItineraryEvent'];
+const {mutation: mutationOptions, request: requestOptions} = options ?
+      options.mutation && 'mutationKey' in options.mutation && options.mutation.mutationKey ?
+      options
+      : {...options, mutation: {...options.mutation, mutationKey}}
+      : {mutation: { mutationKey, }, request: undefined};
+
+
+
+
+      const mutationFn: MutationFunction<Awaited<ReturnType<typeof deleteItineraryEvent>>, {tripId: number;dayId: number;id: number}> = (props) => {
+          const {tripId,dayId,id} = props ?? {};
+
+          return  deleteItineraryEvent(tripId,dayId,id,requestOptions)
+        }
+
+
+
+
+
+
+  return  { mutationFn, ...mutationOptions }}
+
+    export type DeleteItineraryEventMutationResult = NonNullable<Awaited<ReturnType<typeof deleteItineraryEvent>>>
+
+    export type DeleteItineraryEventMutationError = ErrorType<unknown>
+
+    /**
+ * @summary Delete an itinerary event
+ */
+export const useDeleteItineraryEvent = <TError = ErrorType<unknown>,
+    TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof deleteItineraryEvent>>, TError,{tripId: number;dayId: number;id: number}, TContext>, request?: SecondParameter<typeof customFetch>}
+ ): UseMutationResult<
+        Awaited<ReturnType<typeof deleteItineraryEvent>>,
+        TError,
+        {tripId: number;dayId: number;id: number},
+        TContext
+      > => {
+      return useMutation(getDeleteItineraryEventMutationOptions(options));
+    }
 
 export const getGetTravelerProfileUrl = () => {
 

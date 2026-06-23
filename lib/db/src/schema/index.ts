@@ -5,3 +5,5 @@ export * from "./documents";
 export * from "./packingItems";
 export * from "./budgetEntries";
 export * from "./travelerProfile";
+export * from "./itineraryDays";
+export * from "./itineraryEvents";

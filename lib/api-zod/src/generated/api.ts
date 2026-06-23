@@ -461,6 +461,166 @@ export const GetTripDashboardResponse = zod.object({
 
 
 /**
+ * @summary List itinerary days for a trip
+ */
+export const ListItineraryDaysParams = zod.object({
+  "tripId": zod.coerce.number()
+})
+
+export const ListItineraryDaysResponseItem = zod.object({
+  "id": zod.number(),
+  "tripId": zod.number(),
+  "date": zod.string(),
+  "label": zod.string(),
+  "sortOrder": zod.number(),
+  "createdAt": zod.string()
+})
+export const ListItineraryDaysResponse = zod.array(ListItineraryDaysResponseItem)
+
+
+/**
+ * @summary Create an itinerary day
+ */
+export const CreateItineraryDayParams = zod.object({
+  "tripId": zod.coerce.number()
+})
+
+
+
+
+
+export const CreateItineraryDayBody = zod.object({
+  "date": zod.string().min(1),
+  "label": zod.string().min(1),
+  "sortOrder": zod.number().optional()
+})
+
+
+/**
+ * @summary Update an itinerary day
+ */
+export const UpdateItineraryDayParams = zod.object({
+  "tripId": zod.coerce.number(),
+  "dayId": zod.coerce.number()
+})
+
+
+
+
+
+export const UpdateItineraryDayBody = zod.object({
+  "date": zod.string().min(1),
+  "label": zod.string().min(1),
+  "sortOrder": zod.number().optional()
+})
+
+export const UpdateItineraryDayResponse = zod.object({
+  "id": zod.number(),
+  "tripId": zod.number(),
+  "date": zod.string(),
+  "label": zod.string(),
+  "sortOrder": zod.number(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Delete an itinerary day
+ */
+export const DeleteItineraryDayParams = zod.object({
+  "tripId": zod.coerce.number(),
+  "dayId": zod.coerce.number()
+})
+
+
+/**
+ * @summary List events for an itinerary day
+ */
+export const ListItineraryEventsParams = zod.object({
+  "tripId": zod.coerce.number(),
+  "dayId": zod.coerce.number()
+})
+
+export const ListItineraryEventsResponseItem = zod.object({
+  "id": zod.number(),
+  "dayId": zod.number(),
+  "tripId": zod.number(),
+  "time": zod.string(),
+  "type": zod.enum(['flight', 'transport', 'accommodation', 'food', 'explore']),
+  "title": zod.string(),
+  "note": zod.string().nullish(),
+  "status": zod.enum(['confirmed', 'planned', 'idea']),
+  "sortOrder": zod.number(),
+  "createdAt": zod.string()
+})
+export const ListItineraryEventsResponse = zod.array(ListItineraryEventsResponseItem)
+
+
+/**
+ * @summary Create an itinerary event
+ */
+export const CreateItineraryEventParams = zod.object({
+  "tripId": zod.coerce.number(),
+  "dayId": zod.coerce.number()
+})
+
+
+
+
+
+export const CreateItineraryEventBody = zod.object({
+  "time": zod.string().min(1),
+  "type": zod.enum(['flight', 'transport', 'accommodation', 'food', 'explore']),
+  "title": zod.string().min(1),
+  "note": zod.string().optional(),
+  "status": zod.enum(['confirmed', 'planned', 'idea']),
+  "sortOrder": zod.number().optional()
+})
+
+
+/**
+ * @summary Update an itinerary event
+ */
+export const UpdateItineraryEventParams = zod.object({
+  "tripId": zod.coerce.number(),
+  "dayId": zod.coerce.number(),
+  "id": zod.coerce.number()
+})
+
+export const UpdateItineraryEventBody = zod.object({
+  "time": zod.string().optional(),
+  "type": zod.enum(['flight', 'transport', 'accommodation', 'food', 'explore']).optional(),
+  "title": zod.string().optional(),
+  "note": zod.string().optional(),
+  "status": zod.enum(['confirmed', 'planned', 'idea']).optional(),
+  "sortOrder": zod.number().optional()
+})
+
+export const UpdateItineraryEventResponse = zod.object({
+  "id": zod.number(),
+  "dayId": zod.number(),
+  "tripId": zod.number(),
+  "time": zod.string(),
+  "type": zod.enum(['flight', 'transport', 'accommodation', 'food', 'explore']),
+  "title": zod.string(),
+  "note": zod.string().nullish(),
+  "status": zod.enum(['confirmed', 'planned', 'idea']),
+  "sortOrder": zod.number(),
+  "createdAt": zod.string()
+})
+
+
+/**
+ * @summary Delete an itinerary event
+ */
+export const DeleteItineraryEventParams = zod.object({
+  "tripId": zod.coerce.number(),
+  "dayId": zod.coerce.number(),
+  "id": zod.coerce.number()
+})
+
+
+/**
  * @summary Get the traveler profile
  */
 export const GetTravelerProfileResponse = zod.object({

@@ -3,6 +3,7 @@ import { Link, useLocation } from "wouter";
 const SIDEBAR_ITEMS = [
   { name: 'Dashboard', path: '/' },
   { name: 'Trips', path: '/trips' },
+  { name: 'Trip Planner', path: '/trips/1/itinerary' },
   { name: 'Profile', path: '/profile' },
   { name: 'Archive', path: '/trips?status=archived' },
 ];

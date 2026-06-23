@@ -7,6 +7,7 @@ import Layout from "@/components/layout";
 import Dashboard from "@/pages/dashboard";
 import Trips from "@/pages/trips";
 import Planner from "@/pages/planner";
+import Itinerary from "@/pages/itinerary";
 import Profile from "@/pages/profile";
 
 const queryClient = new QueryClient({
@@ -25,6 +26,7 @@ function Router() {
         <Route path="/" component={Dashboard} />
         <Route path="/trips" component={Trips} />
         <Route path="/trips/:id/planner" component={Planner} />
+        <Route path="/trips/:id/itinerary" component={Itinerary} />
         <Route path="/profile" component={Profile} />
         <Route component={NotFound} />
       </Switch>

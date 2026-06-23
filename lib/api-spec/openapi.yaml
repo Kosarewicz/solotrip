@@ -24,6 +24,8 @@ tags:
     description: Budget entries
   - name: dashboard
     description: Dashboard summaries
+  - name: itinerary
+    description: Day-by-day itinerary
 paths:
   /healthz:
     get:
@@ -592,6 +594,214 @@ paths:
         "404":
           description: Not found
 
+  /trips/{tripId}/itinerary-days:
+    get:
+      operationId: listItineraryDays
+      tags: [itinerary]
+      summary: List itinerary days for a trip
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of itinerary days with events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ItineraryDay"
+    post:
+      operationId: createItineraryDay
+      tags: [itinerary]
+      summary: Create an itinerary day
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ItineraryDayInput"
+      responses:
+        "201":
+          description: Created itinerary day
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItineraryDay"
+
+  /trips/{tripId}/itinerary-days/{dayId}:
+    patch:
+      operationId: updateItineraryDay
+      tags: [itinerary]
+      summary: Update an itinerary day
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: dayId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ItineraryDayInput"
+      responses:
+        "200":
+          description: Updated day
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItineraryDay"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteItineraryDay
+      tags: [itinerary]
+      summary: Delete an itinerary day
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: dayId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /trips/{tripId}/itinerary-days/{dayId}/events:
+    get:
+      operationId: listItineraryEvents
+      tags: [itinerary]
+      summary: List events for an itinerary day
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: dayId
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ItineraryEvent"
+    post:
+      operationId: createItineraryEvent
+      tags: [itinerary]
+      summary: Create an itinerary event
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: dayId
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ItineraryEventInput"
+      responses:
+        "201":
+          description: Created event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItineraryEvent"
+
+  /trips/{tripId}/itinerary-days/{dayId}/events/{id}:
+    patch:
+      operationId: updateItineraryEvent
+      tags: [itinerary]
+      summary: Update an itinerary event
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: dayId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ItineraryEventUpdate"
+      responses:
+        "200":
+          description: Updated event
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ItineraryEvent"
+        "404":
+          description: Not found
+    delete:
+      operationId: deleteItineraryEvent
+      tags: [itinerary]
+      summary: Delete an itinerary event
+      parameters:
+        - name: tripId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: dayId
+          in: path
+          required: true
+          schema:
+            type: integer
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
   /traveler-profile:
     get:
       operationId: getTravelerProfile
@@ -901,6 +1111,102 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/Action"
+
+    ItineraryDay:
+      type: object
+      required: [id, tripId, date, label, sortOrder, createdAt]
+      properties:
+        id:
+          type: integer
+        tripId:
+          type: integer
+        date:
+          type: string
+        label:
+          type: string
+        sortOrder:
+          type: integer
+        createdAt:
+          type: string
+
+    ItineraryDayInput:
+      type: object
+      required: [date, label]
+      properties:
+        date:
+          type: string
+          minLength: 1
+        label:
+          type: string
+          minLength: 1
+        sortOrder:
+          type: integer
+
+    ItineraryEvent:
+      type: object
+      required: [id, dayId, tripId, time, type, title, status, sortOrder, createdAt]
+      properties:
+        id:
+          type: integer
+        dayId:
+          type: integer
+        tripId:
+          type: integer
+        time:
+          type: string
+        type:
+          type: string
+          enum: [flight, transport, accommodation, food, explore]
+        title:
+          type: string
+        note:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [confirmed, planned, idea]
+        sortOrder:
+          type: integer
+        createdAt:
+          type: string
+
+    ItineraryEventInput:
+      type: object
+      required: [time, type, title, status]
+      properties:
+        time:
+          type: string
+          minLength: 1
+        type:
+          type: string
+          enum: [flight, transport, accommodation, food, explore]
+        title:
+          type: string
+          minLength: 1
+        note:
+          type: string
+        status:
+          type: string
+          enum: [confirmed, planned, idea]
+        sortOrder:
+          type: integer
+
+    ItineraryEventUpdate:
+      type: object
+      properties:
+        time:
+          type: string
+        type:
+          type: string
+          enum: [flight, transport, accommodation, food, explore]
+        title:
+          type: string
+        note:
+          type: string
+        status:
+          type: string
+          enum: [confirmed, planned, idea]
+        sortOrder:
+          type: integer
 
     TravelerProfile:
       type: object

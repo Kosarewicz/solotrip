@@ -208,6 +208,117 @@ export interface DashboardSummary {
   recentActions: Action[];
 }
 
+export interface ItineraryDay {
+  id: number;
+  tripId: number;
+  date: string;
+  label: string;
+  sortOrder: number;
+  createdAt: string;
+}
+
+export interface ItineraryDayInput {
+  /** @minLength 1 */
+  date: string;
+  /** @minLength 1 */
+  label: string;
+  sortOrder?: number;
+}
+
+export type ItineraryEventType = typeof ItineraryEventType[keyof typeof ItineraryEventType];
+
+
+export const ItineraryEventType = {
+  flight: 'flight',
+  transport: 'transport',
+  accommodation: 'accommodation',
+  food: 'food',
+  explore: 'explore',
+} as const;
+
+export type ItineraryEventStatus = typeof ItineraryEventStatus[keyof typeof ItineraryEventStatus];
+
+
+export const ItineraryEventStatus = {
+  confirmed: 'confirmed',
+  planned: 'planned',
+  idea: 'idea',
+} as const;
+
+export interface ItineraryEvent {
+  id: number;
+  dayId: number;
+  tripId: number;
+  time: string;
+  type: ItineraryEventType;
+  title: string;
+  /** @nullable */
+  note?: string | null;
+  status: ItineraryEventStatus;
+  sortOrder: number;
+  createdAt: string;
+}
+
+export type ItineraryEventInputType = typeof ItineraryEventInputType[keyof typeof ItineraryEventInputType];
+
+
+export const ItineraryEventInputType = {
+  flight: 'flight',
+  transport: 'transport',
+  accommodation: 'accommodation',
+  food: 'food',
+  explore: 'explore',
+} as const;
+
+export type ItineraryEventInputStatus = typeof ItineraryEventInputStatus[keyof typeof ItineraryEventInputStatus];
+
+
+export const ItineraryEventInputStatus = {
+  confirmed: 'confirmed',
+  planned: 'planned',
+  idea: 'idea',
+} as const;
+
+export interface ItineraryEventInput {
+  /** @minLength 1 */
+  time: string;
+  type: ItineraryEventInputType;
+  /** @minLength 1 */
+  title: string;
+  note?: string;
+  status: ItineraryEventInputStatus;
+  sortOrder?: number;
+}
+
+export type ItineraryEventUpdateType = typeof ItineraryEventUpdateType[keyof typeof ItineraryEventUpdateType];
+
+
+export const ItineraryEventUpdateType = {
+  flight: 'flight',
+  transport: 'transport',
+  accommodation: 'accommodation',
+  food: 'food',
+  explore: 'explore',
+} as const;
+
+export type ItineraryEventUpdateStatus = typeof ItineraryEventUpdateStatus[keyof typeof ItineraryEventUpdateStatus];
+
+
+export const ItineraryEventUpdateStatus = {
+  confirmed: 'confirmed',
+  planned: 'planned',
+  idea: 'idea',
+} as const;
+
+export interface ItineraryEventUpdate {
+  time?: string;
+  type?: ItineraryEventUpdateType;
+  title?: string;
+  note?: string;
+  status?: ItineraryEventUpdateStatus;
+  sortOrder?: number;
+}
+
 export interface TravelerProfile {
   id: number;
   passportNumber: string;

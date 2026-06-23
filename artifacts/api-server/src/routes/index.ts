@@ -8,6 +8,7 @@ import packingItemsRouter from "./packingItems";
 import budgetEntriesRouter from "./budgetEntries";
 import dashboardRouter from "./dashboard";
 import travelerProfileRouter from "./travelerProfile";
+import itineraryRouter from "./itinerary";
 
 const router: IRouter = Router();
 
@@ -20,5 +21,6 @@ router.use(packingItemsRouter);
 router.use(budgetEntriesRouter);
 router.use(dashboardRouter);
 router.use(travelerProfileRouter);
+router.use(itineraryRouter);
 
 export default router;
